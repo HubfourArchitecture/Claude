@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  powershell:
+    name: PowerShell ${{ matrix.shell }} (Windows)
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shell: [powershell, pwsh]
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Install Pester 5 and PSScriptAnalyzer
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($PSVersionTable.PSEdition -eq 'Desktop') { Install-PackageProvider -Name NuGet -MinimumVersion 2.8.5.201 -Force -Scope CurrentUser | Out-Null }
+          Install-Module Pester -MinimumVersion 5.5.0 -Force -SkipPublisherCheck -Scope CurrentUser
+          Install-Module PSScriptAnalyzer -Force -Scope CurrentUser
+          $PSVersionTable | Format-Table -AutoSize | Out-String | Write-Host
+      - name: Import modules (compiles the C# TLS-pinning client)
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Get-ChildItem src/shared/powershell/*.psm1 | ForEach-Object { Import-Module $_.FullName -Force; Write-Host "imported $($_.Name)" }
+          [WhatsAppXR.XrPinnedClient]::Sha256Hex([byte[]](1,2,3))
+      - name: PSScriptAnalyzer
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $exclude = @('PSAvoidUsingWriteHost', 'PSUseShouldProcessForStateChangingFunctions', 'PSUseSingularNouns', 'PSAvoidUsingConvertToSecureStringWithPlainText')
+          $r = @(Get-ChildItem -Recurse -Include *.ps1, *.psm1 -Path scripts, src, tests | ForEach-Object { Invoke-ScriptAnalyzer -Path $_.FullName -ExcludeRule $exclude })
+          $r | Sort-Object Severity, ScriptName, Line | Format-Table Severity, RuleName, ScriptName, Line, Message -AutoSize -Wrap | Out-String -Width 220 | Write-Host
+          $errors = @($r | Where-Object Severity -eq 'Error')
+          if ($errors.Count -gt 0) { throw "$($errors.Count) analyzer error(s)" }
+      - name: Pester
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Import-Module Pester -MinimumVersion 5.5.0
+          $cfg = New-PesterConfiguration
+          $cfg.Run.Path = 'tests/pester'
+          $cfg.Run.Exit = $true
+          $cfg.Output.Verbosity = 'Detailed'
+          Invoke-Pester -Configuration $cfg
+      - name: Dry run of read-only scripts (no devices on the runner)
+        run: |
+          $ErrorActionPreference = 'Stop'
+          ./scripts/DIAGNOSTICS.ps1 -NonInteractive -SkipHoloLens
+          ./scripts/BUILD_ALL.ps1
+          ./scripts/SETUP.ps1
+          Get-ChildItem logs | Format-Table Name, Length -AutoSize | Out-String | Write-Host
+          Get-Content (Get-ChildItem logs/diagnostics_*.md | Select-Object -First 1).FullName | Write-Host
+
+  browser-probe:
+    name: Browser probe (headless Chromium)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save playwright@1.49.1
+          npx playwright install --with-deps chromium
+      - name: Run probe self-test
+        run: node tests/browser_probe/run_headless.mjs

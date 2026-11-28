@@ -1,0 +1,57 @@
+# --- Build output (reproducible, never committed) ---
+build/*
+!build/.gitkeep
+deployment/*
+!deployment/.gitkeep
+logs/*
+!logs/.gitkeep
+bin/
+obj/
+AppPackages/
+BundleArtifacts/
+*.appx
+*.appxbundle
+*.msix
+*.msixbundle
+*.apk
+*.aab
+.gradle/
+local.properties
+
+# --- Secrets / signing material: NEVER commit ---
+*.pfx
+*.p12
+*.pvk
+*.snk
+*.keystore
+*.jks
+*.pem
+*.key
+*.cer
+*_TemporaryKey.pfx
+*.clixml
+.env
+.env.*
+
+# --- Machine/device specific configuration ---
+config/*.local.json
+config/*.local.*
+
+# --- WhatsApp session data / captures: NEVER commit ---
+**/IndexedDB/
+**/Service Worker/
+**/Local Storage/
+**/session*/
+*.har
+*.mp4
+*.etl
+*.dmp
+
+# --- Tooling ---
+.vs/
+.vscode/
+*.user
+*.suo
+node_modules/
+TestResults/
+testResults.xml
