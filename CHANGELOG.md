@@ -13,5 +13,11 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 - Pester-Tests (Unit und Integration gegen einen HTTPS-Device-Portal-Mock) und GitHub-Actions-CI auf Windows (PowerShell 5.1 und 7) sowie Ubuntu (Probe).
 - Dokumentation: Kompatibilität (Recherche), Sicherheit, Installation und Anleitung, Testprotokoll.
 
+### Fixed
+- `DIAGNOSTICS.ps1`: Die Prüfung auf Mixed-Reality-Link-Tauglichkeit (Windows 11 ≥ 22H2) meldete Windows-Server-Builds fälschlich als PASS. Sie prüft jetzt zusätzlich die Client-Edition. Gefunden in der Windows-CI.
+
+### Changed
+- CI: Push-Trigger nur noch auf `main` (keine doppelten Läufe pro PR), `actions/checkout` und `actions/setup-node` auf v5 (Node-20-Abkündigung).
+
 ### Noch nicht erledigt
 - Sämtliche Gerätetests auf HoloLens 2 und Quest 3. Sie waren aus der Cloud-Sitzung nicht möglich, siehe `docs/TEST_REPORT.md`.

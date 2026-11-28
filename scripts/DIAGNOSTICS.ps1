@@ -52,7 +52,10 @@ if (-not $SkipPc) {
         $facts.pcOs = "$($os.Caption) $disp build $build.$ubr $($os.OSArchitecture)"
         Add-XrResult -Area 'PC' -Check 'Betriebssystem' -Status 'INFO' -Detail $facts.pcOs
         # Windows 11 22H2 = build 22621 (requirement of Mixed Reality Link for Quest 3)
-        if ($build -ge 22621) { Add-XrResult -Area 'PC' -Check 'Windows 11 >= 22H2 (Mixed Reality Link)' -Status 'PASS' -Detail "build $build" }
+        # Server editions share build numbers with Windows 11 but are not supported by Mixed Reality Link
+        $isClient11 = ($os.ProductType -eq 1) -and ($os.Caption -match 'Windows 11')
+        if ($isClient11 -and $build -ge 22621) { Add-XrResult -Area 'PC' -Check 'Windows 11 >= 22H2 (Mixed Reality Link)' -Status 'PASS' -Detail "build $build" }
+        elseif (-not $isClient11) { Add-XrResult -Area 'PC' -Check 'Windows 11 >= 22H2 (Mixed Reality Link)' -Status 'FAIL' -Detail ("not a Windows 11 client edition: {0}" -f $os.Caption) }
         else { Add-XrResult -Area 'PC' -Check 'Windows 11 >= 22H2 (Mixed Reality Link)' -Status 'FAIL' -Detail "build $build" }
         Add-XrResult -Area 'PC' -Check 'PowerShell' -Status 'INFO' -Detail ("{0} {1}" -f $PSVersionTable.PSVersion, $PSVersionTable.PSEdition)
 
