@@ -1,6 +1,6 @@
 # CLAUDE.md – Arbeitsanweisung für Claude Code
 
-Projekt: WhatsApp XR (HoloLens 2, Meta Quest 3). Zielpfad auf dem Entwicklungsrechner: `C:\Projects\WhatsApp_XR`.
+Projekt: WhatsApp XR (HoloLens 2, Meta Quest 3). Zielpfad auf dem Entwicklungsrechner: `D:\Claude\WhatsApp_XR` (die Skripte sind pfadunabhängig).
 
 ## Harte Regeln (aus dem Auftrag, nicht verhandelbar)
 

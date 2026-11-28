@@ -3,10 +3,10 @@
 ## 1. Repository auf den Entwicklungsrechner holen
 
 ```bash
-git clone https://github.com/hubfourarchitecture/claude.git C:\Projects\WhatsApp_XR
+git clone https://github.com/hubfourarchitecture/claude.git D:\Claude\WhatsApp_XR
 ```
 
-Danach im Ordner `C:\Projects\WhatsApp_XR` arbeiten. Alle Skripte laufen mit Windows PowerShell 5.1 oder PowerShell 7.
+Danach im Ordner `D:\Claude\WhatsApp_XR` arbeiten. Die Skripte ermitteln ihren Pfad selbst; der Ordner kann auch woanders liegen. Alle Skripte laufen mit Windows PowerShell 5.1 oder PowerShell 7.
 
 ## 2. Voraussetzungen prüfen
 
