@@ -1,0 +1,24 @@
+{
+  "_comment": "Shared design tokens (industrial, high legibility). Used by tests/browser_probe; binding for any own UI (variant B).",
+  "color": {
+    "background": "#16181a",
+    "surface": "#202326",
+    "border": "#2e3236",
+    "text": "#e8eaec",
+    "textMuted": "#9aa1a8",
+    "statusOk": "#3fb68b",
+    "statusWarn": "#d6a23a",
+    "statusError": "#d9534f",
+    "statusNeutral": "#6c757d"
+  },
+  "typography": {
+    "family": "Segoe UI, system-ui, Roboto, sans-serif",
+    "baseSizePx": 18,
+    "minSizePx": 14
+  },
+  "interaction": {
+    "minTouchTargetPx": 56,
+    "cornerRadiusPx": 10,
+    "spacingPx": 12
+  }
+}

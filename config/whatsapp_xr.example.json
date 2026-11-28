@@ -1,0 +1,17 @@
+{
+  "_comment": "Copy to config/whatsapp_xr.local.json and adjust. *.local.json is git-ignored. Never put passwords here.",
+  "hololens2": {
+    "enabled": true,
+    "deviceAddress": "",
+    "pinnedCertSha256": "",
+    "allowLegacyIpOverUsbProbe": true
+  },
+  "metaquest3": {
+    "enabled": true,
+    "adbSerial": "",
+    "whatsappStoreUrl": "https://www.meta.com/experiences/whatsapp/5885952088153609/"
+  },
+  "probe": {
+    "port": 8765
+  }
+}
